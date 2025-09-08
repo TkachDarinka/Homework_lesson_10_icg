@@ -1,22 +1,23 @@
-import {useContext} from "react";
-import {IcqContext} from "../utils/context.ts";
+import {useAppDispatch, useAppSelector} from "../app/hooks.ts";
+import {changeAvatar} from "../features/user/userSlice.ts";
 
 interface Props {
     size?: string
 }
 
 const Avatar = ({size}: Props) => {
-    const {user, changeAvatar} = useContext(IcqContext);
+    const {avatar, name} = useAppSelector(state => state.user);
+    const dispatch = useAppDispatch();
 
     return (
         <img
             onClick={() => {
                 const url = prompt("Enter new avatar url");
-                changeAvatar(url!);
+                dispatch(changeAvatar(url!));
             }}
             className={`user-avatar ${size ?? ''}`}
-            src={user.avatar}
-            alt={user.name}
+            src={avatar + ""}
+            alt={name}
         />
     );
 };
